@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Resume Ranker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="main">
+<div class="head">
+<h1 class="title">Resume Ranker</h1>
+<p class="subtitle">Paste Job description, Upload Resume, Get Ranked!</p>
+
+<form method="POST" enctype="multipart/form-data">
+<h3 class="job-label">JOB DESCRIPTION</h3>
+<textarea class="job-input" name="job_description" placeholder="Paste Job Description Here"></textarea><br>
+<label class="upload-btn">📄 Upload Resume
+<input type="file" name="resumes" multiple hidden>
+</label><br>
+<button class="submit-btn" type="submit">Get Rank</button>
+</form>
+
+{% if results %}
+{% for r in results %}
+<div class="result-container">
+<div class="rank-card">
+<p>✅ Your Rank</p>
+<h3>Rank {{ loop.index }} - {{ r.name }} - {{ r.score }}/100</h3>
+</div>
+<div class="missing-card">
+<p>Missing Details</p>
+{% for m in r.missing %}
+<p>- {{ m }}</p>
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+{% endif %}
+</div>
+</body>
+</html>
