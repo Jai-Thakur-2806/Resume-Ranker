@@ -143,3 +143,20 @@
     color:#92400e;
     letter-spacing:0.5px;
 }
+
+@media (max-width: 600px) {
+  .main {
+    padding: 15px 10px;
+  }
+  .head {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+  .title {
+    font-size: 26px;
+  }
+  input, button, textarea, select {
+    width: 100%;
+    font-size: 16px;
+  }
+}
