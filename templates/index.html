@@ -15,9 +15,17 @@
 <h3 class="job-label">JOB DESCRIPTION</h3>
 <textarea class="job-input" name="job_description" placeholder="Paste Job Description Here"></textarea><br>
 <label class="upload-btn">📄 Upload Resume
-<input type="file" name="resumes" multiple hidden>
+<input type="file" name="resumes" id="resumeInput" multiple hidden>
 </label><br>
+<div id="fileList" style="color:green; font-weight:bold; margin:10px 0;"></div>
 <button class="submit-btn" type="submit">Get Rank</button>
+<script>
+document.getElementById('resumeInput').addEventListener('change', function() {
+  let names = "";
+  for(let f of this.files){ names += "✅ " + f.name + "<br>"; }
+  document.getElementById('fileList').innerHTML = names;
+});
+</script>
 </form>
 
 {% if results %}
